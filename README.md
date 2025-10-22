@@ -28,20 +28,23 @@ docker run --env-file .env data-pipeline python main.py both
 
 ## Configuration
 
-Update `config/config.yaml`:
+### Environment Variables (Security Credentials)
+Copy `.env.example` to `.env` and fill in your Azure credentials:
+```bash
+cp .env.example .env
+```
+
+Edit `.env` with your Azure authentication details:
+- `AZURE_CLIENT_ID`: Your Azure Service Principal Client ID
+- `AZURE_CLIENT_SECRET`: Your Azure Service Principal Secret
+- `AZURE_TENANT_ID`: Your Azure Tenant ID
+
+### Application Configuration
+Update `config/config.yaml` with your Azure resource names:
 - `storage.account_name`: Azure Storage Account name
 - `sql.server_name`: Azure SQL Server name
 - `sql.database_name`: Database name
-- `class_names`: YOLO class mappings
-
-## Environment Variables
-
-Create `.env` file:
-```
-AZURE_CLIENT_ID=your-client-id
-AZURE_CLIENT_SECRET=your-client-secret
-AZURE_TENANT_ID=your-tenant-id
-```
+- `class_names`: YOLO class mappings for your dataset
 
 ## Database Schema
 
