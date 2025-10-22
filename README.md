@@ -415,7 +415,3 @@ All layers provide comprehensive logging:
 3. Follow existing code patterns and error handling
 4. Add comprehensive logging and documentation
 5. Test with sample data before submitting PR
-
-## License
-
-This project follows Azure best practices and uses managed identity authentication. Ensure compliance with your organization's data governance policies when processing sensitive defect detection imagery.
