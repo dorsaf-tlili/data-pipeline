@@ -8,6 +8,36 @@ sql:
   server_name: "your-sql-server-name"
   database_name: "datapipeline"
 
+gold:
+  container: "gold-datasets"
+  dataset_version: "v1.0.0"
+  
+  # Data splitting configuration
+  data_split:
+    train_ratio: 0.7
+    validation_ratio: 0.2
+    test_ratio: 0.1
+    random_seed: 42
+  
+  # Data augmentation settings
+  augmentation:
+    rotation_range: 15.0
+    brightness_range: [0.8, 1.2]
+    contrast_range: [0.8, 1.2]
+    horizontal_flip: true
+    vertical_flip: false
+    zoom_range: 0.1
+    noise_factor: 0.02
+  
+  # Target image specifications
+  image_specs:
+    target_size: [640, 640]
+    format: "RGB"
+    normalization: "imagenet"
+  
+  # Export formats to generate
+  export_formats: ["yolo", "coco"]
+
 class_names:
   0: "defect_type1"
   1: "defect_type2"

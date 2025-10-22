@@ -6,6 +6,7 @@ A multi-layer data pipeline for processing images and labels from Azure Data Lak
 
 - **Bronze Layer**: Copies raw images and labels from Data Lake to separate containers
 - **Silver Layer**: Processes images/labels and stores metadata in SQL tables
+- **Gold Layer**: Creates ML-ready datasets with augmentation, splitting, and format conversion
 
 ## Setup
 
@@ -22,8 +23,11 @@ docker run --env-file .env data-pipeline python main.py bronze
 # Run silver layer only  
 docker run --env-file .env data-pipeline python main.py silver
 
-# Run both layers
-docker run --env-file .env data-pipeline python main.py both
+# Run gold layer only
+docker run --env-file .env data-pipeline python main.py gold
+
+# Run all layers
+docker run --env-file .env data-pipeline python main.py all
 ```
 
 ## Configuration
