@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  data-pipeline:
+    build: .
+    environment:
+      - AZURE_CLIENT_ID=${AZURE_CLIENT_ID}
+      - AZURE_CLIENT_SECRET=${AZURE_CLIENT_SECRET}
+      - AZURE_TENANT_ID=${AZURE_TENANT_ID}
+    volumes:
+      - ./config:/app/config:ro
+      - ./logs:/app/logs
+    command: python main.py both
+    restart: unless-stopped
