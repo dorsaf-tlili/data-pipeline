@@ -4,6 +4,12 @@ storage:
   labels_container: "labels"
   data_lake_path: "raw-data"
 
+# Incremental processing settings
+incremental:
+  enabled: true                    # Enable incremental processing by default
+  batch_size: 100                 # Process files in batches
+  max_lookback_days: 30           # Maximum days to look back for incremental processing
+
 sql:
   server_name: "your-sql-server-name"
   database_name: "datapipeline"
