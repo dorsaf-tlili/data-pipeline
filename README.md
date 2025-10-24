@@ -49,10 +49,18 @@ graph TD
 - Uses managed identity for secure Azure authentication
 
 **Key Features:**
-- Automatic container creation and management
-- Bulk file processing with batch operations
-- Error handling for missing label files
-- Progress logging every 100 processed files
+- **Incremental Processing**: Only processes files modified since last run
+- **State Management**: Tracks processing checkpoints in SQL database  
+- **Automatic container creation and management
+- **Bulk file processing** with batch operations
+- **Error handling** for missing label files
+- **Progress logging** every 50 processed files in incremental mode
+
+**Incremental Processing Benefits:**
+- ⚡ **Faster runs**: Skip already processed files
+- 📊 **State tracking**: Resume from failures automatically  
+- 🔄 **Efficient**: Only process new/modified data
+- 📈 **Scalable**: Handle growing datasets without performance degradation
 
 ### 🥈 Silver Layer (`src/silver/processor.py`)
 **Purpose**: Data validation, metadata extraction, and structured storage
@@ -236,13 +244,22 @@ class_names:
 # Build the pipeline image
 docker build -t data-pipeline .
 
-# Run individual layers
+# Run individual layers (incremental mode by default)
 docker run --env-file .env data-pipeline python main.py bronze   # Raw data ingestion
 docker run --env-file .env data-pipeline python main.py silver  # Metadata extraction  
 docker run --env-file .env data-pipeline python main.py gold    # ML dataset generation
 
+# Force full processing (ignore incremental state)
+docker run --env-file .env data-pipeline python main.py bronze --full
+
 # Run complete pipeline
 docker run --env-file .env data-pipeline python main.py all
+
+# Show processing statistics
+docker run --env-file .env data-pipeline python main.py --show-stats
+
+# Reset processing state for a layer (forces full reprocessing)
+docker run --env-file .env data-pipeline python main.py --reset-state bronze
 
 # Or use docker-compose for easier management
 docker-compose up
